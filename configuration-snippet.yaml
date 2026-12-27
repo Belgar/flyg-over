@@ -1,0 +1,21 @@
+# Flyg över Ratan – lägg in i configuration.yaml
+# (har du redan en rest:-sektion, lägg bara till sensorn under den)
+
+rest:
+  - resource: "https://api.adsb.lol/v2/point/63.9905/20.8833/100"
+    scan_interval: 15
+    sensor:
+      - name: "Flyg över Ratan"
+        unique_id: flyg_over_ratan
+        value_template: "{{ value_json.ac | length }}"
+        json_attributes:
+          - ac
+        unit_of_measurement: "plan"
+        icon: mdi:airplane
+
+# Valfritt men rekommenderat: håll flygdata utanför historiken
+# (attributen är stora och ändras var 15:e sekund)
+recorder:
+  exclude:
+    entities:
+      - sensor.flyg_over_ratan
